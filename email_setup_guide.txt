@@ -1,0 +1,44 @@
+XAMPP Email Configuration Guide for MUN Registration System
+=============================================================
+
+To make the email functionality work properly with XAMPP, you need to configure the sendmail settings:
+
+1. Locate the XAMPP sendmail configuration file:
+   - Path: xampp/php/php.ini
+   - Look for the [mail function] section
+
+2. Configure these settings in php.ini:
+   [mail function]
+   SMTP = smtp.gmail.com
+   smtp_port = 587
+   sendmail_from = lawangeatharva@gmail.com
+   sendmail_path = "\"C:\xampp\sendmail\sendmail.exe\" -t"
+
+3. Locate the sendmail configuration file:
+   - Path: xampp/sendmail/sendmail.ini
+
+4. Configure sendmail.ini with your email credentials:
+   [sendmail]
+   smtp_server=smtp.gmail.com
+   smtp_port=587
+   error_logfile=error.log
+   debug_logfile=debug.log
+   auth_username=lawangeatharva@gmail.com
+   auth_password=bwwa eway pirp cdes
+   force_sender=lawangeatharva@gmail.com
+
+5. For Gmail accounts, you need to:
+   - Enable 2-Factor Authentication
+   - Generate an App Password (not your regular password)
+   - Use the App Password in the configuration
+
+6. Restart Apache after making changes
+
+7. For security reasons, consider changing the default email credentials in email_config.php:
+   - Update EmailConfig::$smtp_username
+   - Update EmailConfig::$smtp_password
+   - Update EmailConfig::$sender_email
+
+Note: Make sure to restart the Apache server after making these changes.
+
+To test the configuration, visit: http://localhost/MUN_final/test_email.php
