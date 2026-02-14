@@ -7,41 +7,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - MUN 2026</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="navbar.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* Ensure background image loads correctly */
         body {
-            background-image: url('./Background_img.png') !important;
+         
             background-size: cover !important;
             background-position: center !important;
             background-attachment: fixed !important;
             background-repeat: no-repeat !important;
+            padding-top: 120px; /* Account for floating navbar height */
+        }
+        
+        /* Ensure navbar doesn't conflict with form */
+        .floating-navbar {
+            z-index: 1000 !important;
+        }
+        
+        .registration-form-section {
+            position: relative;
+            z-index: 1;
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <h2>MUN 2026</h2>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="./about.php">About</a></li>
-                <li><a href="index.php#committees">Committees</a></li>
-                <li><a href="#" class="active">Register</a></li>
-                <li><a href="index.php#sponsors">Sponsors</a></li>
-                <li><a href="index.php#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+     <?php include 'navbar.php'; ?>
+
 
     <!-- Global Loader -->
     <div class="loader">
@@ -317,5 +312,55 @@
 
     <script src="cookie_utils.js"></script>
     <script src="script.js"></script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MUN 2026</h3>
+                    <p>Intercollege Modern United Nations - Where Future Leaders Shape Tomorrow's World</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.php#home">Home</a></li>
+                        <li><a href="about.php">About</a></li>
+                        <li><a href="index.php#committees">Committees</a></li>
+                        <li><a href="register.php">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="index.php#committee-carousel">Our Team</a></li>
+                        <li><a href="index.php#sponsors">Sponsors</a></li>
+                        <li><a href="contact.php">Contact</a></li>
+                        <li><a href="register.php">Registration</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> mun2026@organization.org</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Intercollege Modern United Nations. All Rights Reserved.</p>
+                <p class="footer-credits">Designed with <i class="fas fa-heart"></i> for Future Leaders</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
 </body>
 </html>

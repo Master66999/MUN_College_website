@@ -6,7 +6,10 @@
     <title>About Us - Model United Nations</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="navbar.css">
     <style>
         :root {
             --primary-yellow: #FFD700;
@@ -34,105 +37,14 @@
         
         body {
             font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
             background-color: var(--primary-black);
             color: #fff;
             overflow-x: hidden;
-            padding-top: 80px; /* Account for fixed navbar */
             min-width: 100%;
+            padding-top: 80px; /* Account for fixed navbar */
         }
-        
-        /* Navbar Styles */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-            transition: var(--transition);
-        }
-        
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            padding: 0 15px;
-            max-width: 100% !important;
-        }
-        
-        .nav-logo h2 {
-            color: var(--luxury-gold);
-            font-size: 1.8rem;
-            letter-spacing: 1px;
-        }
-        
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            margin: 0;
-            padding: 0;
-        }
-        
-        .nav-menu a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            position: relative;
-            padding: 0.5rem 0;
-        }
-        
-        .nav-menu a:hover,
-        .nav-menu a.active {
-            color: var(--luxury-gold);
-        }
-        
-        .nav-menu a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--luxury-gold);
-            transition: var(--transition);
-        }
-        
-        .nav-menu a:hover::after,
-        .nav-menu a.active::after {
-            width: 100%;
-        }
-        
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            padding: 5px;
-        }
-        
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background: var(--white);
-            margin: 3px 0;
-            transition: 0.3s;
-            border-radius: 2px;
-        }
-        
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(-45deg) translate(-5px, 6px);
-        }
-        
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-        
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(45deg) translate(-5px, -6px);
-        }
+
         
         /* Page Header */
         .page-header {
@@ -162,8 +74,8 @@
             color: #FFD700;
             opacity: 0.05;
             white-space: nowrap;
-            animation: floatVertical 25s linear infinite;
-            animation-delay: calc(var(--delay) * 1s);
+            animation: floatVertical 8s linear infinite;
+            animation-delay: calc(var(--delay) * 0.3s);
             z-index: 0;
         }
         
@@ -184,7 +96,10 @@
                 transform: translateY(100vh);
                 opacity: 0.05;
             }
-            50% {
+            30% {
+                opacity: 0.10;
+            }
+            70% {
                 opacity: 0.10;
             }
             100% {
@@ -212,22 +127,44 @@
         }
 
         .page-header h1 {
+            font-family: 'Cinzel', serif;
             font-size: 3.5rem;
-            font-weight: 800;
+            font-weight: 900;
+            text-transform: uppercase;
             position: relative;
             z-index: 2;
+            color: var(--white);
+            transition: color 0.5s ease;
+        }
+
+        .page-header h1:hover {
+            color: var(--luxury-gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
         }
 
         .page-header h1 span {
-            color: var(--gold-light);
+            color: var(--luxury-gold);
+            transition: all 0.5s ease;
+        }
+
+        .page-header h1 span:hover {
+            color: var(--white);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
         }
 
         .page-header p {
-            color: #888;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--white);
             font-size: 1.2rem;
             margin-top: 15px;
             position: relative;
             z-index: 2;
+            transition: color 0.5s ease;
+        }
+
+        .page-header p:hover {
+            color: var(--luxury-gold);
         }
 
         .yellow-line {
@@ -248,18 +185,31 @@
         }
 
         .about-intro-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
             font-size: 1.15rem;
-            color: #bbb;
+            color: var(--white);
             line-height: 1.9;
             text-align: center;
             max-width: 100%;
             width: 100%;
             margin: 0 auto;
             padding: 0 15px;
+            transition: color 0.5s ease;
+        }
+
+        .about-intro-text:hover {
+            color: #ddd;
         }
 
         .about-intro-text strong {
-            color: var(--gold-light);
+            color: var(--luxury-gold);
+            transition: color 0.5s ease;
+        }
+
+        .about-intro-text strong:hover {
+            color: var(--white);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
         }
 
         /* Stats Section */
@@ -273,10 +223,11 @@
         .stat-card {
             text-align: center;
             padding: 35px 20px;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
             border-radius: 16px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            transition: all 0.4s ease;
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            transition: all 0.5s ease;
             position: relative;
             overflow: hidden;
             height: 100%;
@@ -284,28 +235,51 @@
 
         .stat-card:hover {
             transform: translateY(-8px);
-            border-color: var(--luxury-gold);
-            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .stat-icon {
             font-size: 2.5rem;
-            color: var(--gold-light);
+            color: var(--white);
             margin-bottom: 15px;
+            transition: all 0.5s ease;
+        }
+
+        .stat-icon:hover {
+            color: var(--luxury-gold);
+            transform: scale(1.1);
         }
 
         .stat-number {
+            font-family: 'Bodoni Moda', serif;
             font-size: 3rem;
-            font-weight: 800;
-            color: var(--luxury-gold);
+            font-weight: 700;
+            font-style: italic;
+            color: var(--white);
             margin-bottom: 8px;
+            transition: all 0.5s ease;
+        }
+
+        .stat-number:hover {
+            color: var(--luxury-gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+            transform: scale(1.05);
         }
 
         .stat-label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
             font-size: 0.9rem;
-            color: #777;
+            color: var(--white);
             text-transform: uppercase;
             letter-spacing: 2px;
+            transition: color 0.5s ease;
+        }
+
+        .stat-label:hover {
+            color: var(--luxury-gold);
         }
 
         /* Vision & Mission Section */
@@ -316,21 +290,43 @@
         }
 
         .section-title {
+            font-family: 'Cinzel', serif;
             font-size: 2.5rem;
-            font-weight: 800;
+            font-weight: 900;
+            text-transform: uppercase;
             margin-bottom: 0.8rem;
             text-align: center;
+            color: var(--white);
+            transition: color 0.5s ease;
+        }
+
+        .section-title:hover {
+            color: var(--luxury-gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
         }
 
         .section-title span {
-            color: var(--gold-light);
+            color: var(--luxury-gold);
+            transition: all 0.5s ease;
+        }
+
+        .section-title span:hover {
+            color: var(--white);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
         }
 
         .section-subtitle {
-            color: #777;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--white);
             text-align: center;
             margin-bottom: 50px;
             font-size: 1rem;
+            transition: color 0.5s ease;
+        }
+
+        .section-subtitle:hover {
+            color: var(--luxury-gold);
         }
 
         .vm-card {
@@ -363,16 +359,30 @@
         }
 
         .vm-title {
+            font-family: 'Cinzel', serif;
             font-size: 1.5rem;
             font-weight: 700;
+            text-transform: uppercase;
             margin-bottom: 15px;
-            color: #fff;
+            color: var(--white);
+            transition: color 0.5s ease;
+        }
+
+        .vm-title:hover {
+            color: var(--luxury-gold);
         }
 
         .vm-text {
-            color: #999;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--white);
             line-height: 1.8;
             font-size: 0.95rem;
+            transition: color 0.5s ease;
+        }
+
+        .vm-text:hover {
+            color: #ccc;
         }
 
         /* Timeline Section */
@@ -416,22 +426,45 @@
         }
         
         .timeline-year {
+            font-family: 'Bodoni Moda', serif;
             font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--luxury-gold);
+            font-weight: 700;
+            font-style: italic;
+            color: var(--white);
             margin-bottom: 8px;
+            transition: all 0.5s ease;
+        }
+
+        .timeline-year:hover {
+            color: var(--luxury-gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
         }
         
         .timeline-title {
+            font-family: 'Cinzel', serif;
             font-size: 1.1rem;
             font-weight: 700;
+            text-transform: uppercase;
             margin-bottom: 8px;
+            color: var(--white);
+            transition: color 0.5s ease;
+        }
+
+        .timeline-title:hover {
+            color: var(--luxury-gold);
         }
         
         .timeline-text {
-            color: #777;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--white);
             font-size: 0.9rem;
             line-height: 1.6;
+            transition: color 0.5s ease;
+        }
+
+        .timeline-text:hover {
+            color: #ccc;
         }
         
         /* Vertical timeline for larger screens */
@@ -566,32 +599,280 @@
             opacity: 1;
             transform: translateX(0);
         }
+        
+        /* Parallax Text Animation */
+        .parallax-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .parallax-word {
+            position: relative;
+            display: inline-block;
+            color: var(--luxury-gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        
+        .parallax-text::before {
+            content: 'About MUN';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: rgba(212, 175, 55, 0.1);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .parallax-text {
+            animation: subtleParallax 5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes subtleParallax {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(2px, -1px);
+            }
+        }
 
-        /* Responsive adjustments for mobile menu */
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            margin: 3px 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Responsive Design */
         @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+            }
+            
+            .nav-menu li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            .nav-menu a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-menu li:last-child a {
+                border-bottom: none;
+            }
+            
             .hamburger {
                 display: flex;
             }
             
-            .nav-menu {
-                position: fixed;
-                left: -100%;
-                top: 70px;
-                flex-direction: column;
-                background: rgba(10, 10, 10, 0.98);
-                width: 100%;
-                text-align: center;
-                transition: 0.3s;
-                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
-                padding: 2rem 0;
+            .nav-menu.active {
+                display: flex;
             }
             
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .timeline-container {
+                padding: 0 15px;
+            }
+            
+            .timeline-content {
+                padding: 20px;
+            }
+            
+            .timeline-year {
+                font-size: 1.2rem;
+            }
+            
+            .timeline-title {
+                font-size: 1rem;
+            }
+            
+            .timeline-text {
+                font-size: 0.85rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .stat-card {
+                padding: 1.5rem;
+            }
+            
+            .stat-card h3 {
+                font-size: 2rem;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .mission-card {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+                line-height: 1.4;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .timeline-content {
+                padding: 15px;
+            }
+            
+            .timeline-year {
+                font-size: 1.1rem;
+            }
+            
+            .timeline-title {
+                font-size: 1rem;
+            }
+            
+            .timeline-text {
+                font-size: 0.85rem;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .stat-card h3 {
+                font-size: 1.8rem;
+            }
+            
+            .mission-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+                line-height: 1.4;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .timeline-content {
+                padding: 1rem;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .stat-card h3 {
+                font-size: 1.5rem;
+            }
+            
+            .mission-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+                line-height: 1.4;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .timeline-content {
+                padding: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .stat-card h3 {
+                font-size: 1.5rem;
+            }
+            
+            .mission-card {
+                padding: 1rem;
+            }
+        }
+
+        /* Additional mobile menu styles */
+        @media (max-width: 768px) {
             .nav-menu.active {
                 left: 0;
-            }
-            
-            .nav-menu li {
-                margin: 1rem 0;
             }
             
             .nav-container {
@@ -679,31 +960,196 @@
                 height: 16px;
             }
         }
+        
+        /* Footer Styles */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-black) 0%, #0a0a0a 100%);
+            color: #fff;
+            padding: 60px 0 30px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--luxury-gold), transparent);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: var(--gold-light);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .footer-section h4 {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-section p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-section ul li i {
+            color: var(--luxury-gold);
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .footer-section ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--gold-light);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .social-links a:hover {
+            background: var(--luxury-gold);
+            color: var(--primary-black);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 25px;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            color: #777;
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        .footer-credits {
+            color: #777 !important;
+            margin-top: 10px !important;
+        }
+        
+        .footer-credits i {
+            color: #ff6b6b;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Loader Styles */
+        .loader {
+            width: fit-content;
+            font-weight: bold;
+            font-family: monospace;
+            white-space: pre;
+            font-size: 30px;
+            line-height: 1.2em;
+            height: 1.2em;
+            overflow: hidden;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3000;
+            color: var(--luxury-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            display: none;
+        }
+
+        .loader.show {
+            display: block;
+        }
+
+        .loader:before {
+            content:
+            "PCU MUN...\A\23DA CU...\A P\235C U...\A P\235C \23A1...\A P\235C \23A1\2385...\A PC\23A1\2385\275F...\A PC\23A1\2385\275F\22CF...\A PCU\2385\275F\22CF\2296..\A PCU MUN\2385\22CF\2296\23B7.\A \235C\23A1\2385\22CF\2296\23B7\2359";
+            white-space: pre;
+            display: inline-block;
+            animation: l39 1s infinite steps(11) alternate;
+        }
+
+        @keyframes l39 {
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- Global Loader -->
+    <div class="loader">
+        PCU MUN...
+    </div>
+
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <h2>MUN 2026</h2>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="about.php" class="active">About</a></li>
-                <li><a href="index.php#committees">Committees</a></li>
-                <li><a href="index.php#committee-carousel">Our Team</a></li>
-                <li><a href="register.php">Register</a></li>
-                <li><a href="index.php#sponsors">Sponsors</a></li>
-                <li><a href="index.php#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+    <?php include 'navbar.php'; ?>
     
     <!-- Page Header -->
     <section class="page-header">
@@ -711,7 +1157,7 @@
             <!-- Floating keywords will be added dynamically by JavaScript -->
         </div>
         <div class="container-fluid px-3">
-            <h1 class="thought-text">About <span>MUN</span></h1>
+            <h1 class="thought-text parallax-text">About <span class="parallax-word">MUN</span></h1>
             <p class="subtle-fade">A New Beginning in Shaping Future Global Leaders</p>
             <div class="yellow-line subtle-fade"></div>
         </div>
@@ -845,6 +1291,54 @@
         </div>
     </section>
     
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid px-3">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MUN 2026</h3>
+                    <p>Intercollege Modern United Nations - Where Future Leaders Shape Tomorrow's World</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.php">Home</a></li>
+                        <li><a href="about.php">About</a></li>
+                        <li><a href="index.php#committees">Committees</a></li>
+                        <li><a href="register.php">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="index.php#committee-carousel">Our Team</a></li>
+                        <li><a href="index.php#sponsors">Sponsors</a></li>
+                        <li><a href="contact.php">Contact</a></li>
+                        <li><a href="team_details.php">Team Details</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> mun2026@organization.org</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Intercollege Modern United Nations. All Rights Reserved.</p>
+                <p class="footer-credits">Designed with <i class="fas fa-heart"></i> for Future Leaders</p>
+            </div>
+        </div>
+    </footer>
+    
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
@@ -959,6 +1453,22 @@
         
         // Regenerate floating keywords on window resize to maintain distribution
         window.addEventListener('resize', generateFloatingKeywords);
+        
+        // Show loader initially and hide after page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const loader = document.querySelector('.loader');
+            if (loader) {
+                loader.classList.add('show');
+                
+                // Hide loader after page has loaded
+                window.addEventListener('load', function() {
+                    setTimeout(function() {
+                        loader.classList.remove('show');
+                    }, 1000); // Hide after 1 second
+                });
+            }
+        });
     </script>
+    <script src="navbar.js"></script>
 </body>
 </html>

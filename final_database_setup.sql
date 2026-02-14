@@ -1,6 +1,5 @@
--- MUN Registration System - Complete Database Setup
--- Database: mun_registration
--- Connection Config: localhost, root, no password
+-- MUN Registration System - Consolidated Database Setup
+-- Complete database schema with all tables, views, procedures, and triggers
 
 -- Drop database if exists (optional)
 DROP DATABASE IF EXISTS mun_registration;
@@ -43,6 +42,22 @@ CREATE TABLE IF NOT EXISTS participants (
     INDEX idx_team_id (team_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Single members table
+CREATE TABLE IF NOT EXISTS single_members (
+    member_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    phone VARCHAR(15) NOT NULL,
+    institution_name VARCHAR(200) NOT NULL,
+    year_course VARCHAR(100) NOT NULL,
+    mun_experience ENUM('Yes', 'No') NOT NULL,
+    registration_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    registration_status ENUM('pending', 'confirmed', 'rejected') DEFAULT 'pending',
+    INDEX idx_email (email),
+    INDEX idx_institution (institution_name),
+    INDEX idx_registration_date (registration_date)
+);
+
 -- Payments table (for payment tracking)
 CREATE TABLE IF NOT EXISTS payments (
     payment_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -55,6 +70,96 @@ CREATE TABLE IF NOT EXISTS payments (
     FOREIGN KEY (team_id) REFERENCES teams(team_id) ON DELETE CASCADE,
     INDEX idx_transaction_id (transaction_id),
     INDEX idx_payment_status (payment_status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Committee assignments table
+CREATE TABLE IF NOT EXISTS committee_assignments (
+    assignment_id INT AUTO_INCREMENT PRIMARY KEY,
+    participant_id INT NOT NULL,
+    committee_name VARCHAR(100) NOT NULL,
+    country_assigned VARCHAR(100) NOT NULL,
+    assignment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (participant_id) REFERENCES participants(participant_id) ON DELETE CASCADE,
+    INDEX idx_participant_id (participant_id),
+    INDEX idx_committee (committee_name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Organizing committee members table
+CREATE TABLE IF NOT EXISTS organizing_committee (
+    member_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    position VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    phone VARCHAR(15),
+    bio TEXT,
+    photo_url VARCHAR(255),
+    is_active BOOLEAN DEFAULT TRUE,
+    join_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_position (position),
+    INDEX idx_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Sponsors table
+CREATE TABLE IF NOT EXISTS sponsors (
+    sponsor_id INT AUTO_INCREMENT PRIMARY KEY,
+    sponsor_name VARCHAR(150) NOT NULL,
+    sponsor_type ENUM('Title Sponsor', 'Gold Sponsor', 'Silver Sponsor', 'Bronze Sponsor', 'Media Partner') NOT NULL,
+    logo_url VARCHAR(255),
+    website_url VARCHAR(255),
+    sponsorship_amount DECIMAL(10,2),
+    contract_start_date DATE,
+    contract_end_date DATE,
+    is_active BOOLEAN DEFAULT TRUE,
+    INDEX idx_sponsor_type (sponsor_type),
+    INDEX idx_is_active (is_active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Event schedule table
+CREATE TABLE IF NOT EXISTS event_schedule (
+    event_id INT AUTO_INCREMENT PRIMARY KEY,
+    event_title VARCHAR(200) NOT NULL,
+    event_description TEXT,
+    event_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    venue VARCHAR(200),
+    committee_id VARCHAR(100),
+    is_public BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_event_date (event_date),
+    INDEX idx_committee_id (committee_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Feedback table
+CREATE TABLE IF NOT EXISTS feedback (
+    feedback_id INT AUTO_INCREMENT PRIMARY KEY,
+    participant_id INT,
+    team_id INT,
+    rating INT CHECK (rating >= 1 AND rating <= 5),
+    feedback_text TEXT,
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (participant_id) REFERENCES participants(participant_id) ON DELETE SET NULL,
+    FOREIGN KEY (team_id) REFERENCES teams(team_id) ON DELETE SET NULL,
+    INDEX idx_rating (rating),
+    INDEX idx_submitted_at (submitted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Session evaluations table
+CREATE TABLE IF NOT EXISTS session_evaluations (
+    evaluation_id INT AUTO_INCREMENT PRIMARY KEY,
+    participant_id INT NOT NULL,
+    committee_name VARCHAR(100) NOT NULL,
+    session_date DATE NOT NULL,
+    participation_score DECIMAL(3,2) CHECK (participation_score >= 0 AND participation_score <= 10),
+    resolution_quality DECIMAL(3,2) CHECK (resolution_quality >= 0 AND resolution_quality <= 10),
+    diplomatic_skills DECIMAL(3,2) CHECK (diplomatic_skills >= 0 AND diplomatic_skills <= 10),
+    evaluator_notes TEXT,
+    evaluated_by VARCHAR(100),
+    evaluated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (participant_id) REFERENCES participants(participant_id) ON DELETE CASCADE,
+    INDEX idx_participant_id (participant_id),
+    INDEX idx_committee_name (committee_name),
+    INDEX idx_session_date (session_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- View for team registration summary
@@ -76,6 +181,55 @@ FROM teams t
 LEFT JOIN participants p ON t.team_id = p.team_id
 GROUP BY t.team_id;
 
+-- Single member registration summary view
+CREATE VIEW single_member_registration_summary AS
+SELECT 
+    sm.member_id,
+    sm.full_name,
+    sm.email,
+    sm.phone,
+    sm.institution_name,
+    sm.year_course,
+    sm.mun_experience,
+    sm.registration_status,
+    sm.registration_date
+FROM single_members sm;
+
+-- Committee assignments summary view
+CREATE VIEW committee_assignments_summary AS
+SELECT 
+    ca.assignment_id,
+    p.participant_name,
+    t.team_name,
+    ca.committee_name,
+    ca.country_assigned,
+    ca.assignment_date
+FROM committee_assignments ca
+JOIN participants p ON ca.participant_id = p.participant_id
+JOIN teams t ON p.team_id = t.team_id;
+
+-- Complete event registration summary view
+CREATE VIEW complete_registration_summary AS
+SELECT 
+    'Team Registration' as registration_type,
+    t.team_id as id,
+    t.team_name as name,
+    t.college_name as organization,
+    t.college_email as contact_email,
+    t.registration_date,
+    t.registration_status
+FROM teams t
+UNION ALL
+SELECT 
+    'Single Member Registration' as registration_type,
+    sm.member_id as id,
+    sm.full_name as name,
+    sm.institution_name as organization,
+    sm.email as contact_email,
+    sm.registration_date,
+    sm.registration_status
+FROM single_members sm;
+
 -- Stored procedure for team registration
 DELIMITER //
 CREATE PROCEDURE RegisterTeam(
@@ -88,7 +242,7 @@ CREATE PROCEDURE RegisterTeam(
     IN p_transaction_id VARCHAR(100)
 )
 BEGIN
-    DECLARE team_id INT;
+    DECLARE team_id_var INT;
     
     -- Insert team
     INSERT INTO teams (
@@ -99,21 +253,74 @@ BEGIN
         p_payment_mode, p_transaction_id
     );
     
-    SET team_id = LAST_INSERT_ID();
+    SET team_id_var = LAST_INSERT_ID();
     
-    SELECT team_id as new_team_id;
+    -- Insert initial payment record
+    INSERT INTO payments (team_id, amount, payment_mode, transaction_id, payment_status)
+    VALUES (team_id_var, 2000.00, p_payment_mode, p_transaction_id, 'pending');
+    
+    SELECT team_id_var as new_team_id;
 END //
-DELIMITER ;
 
--- Trigger to automatically insert payment record
-DELIMITER //
-CREATE TRIGGER after_team_insert 
-AFTER INSERT ON teams
+-- Stored procedure for single member registration
+CREATE PROCEDURE RegisterSingleMember(
+    IN p_full_name VARCHAR(100),
+    IN p_email VARCHAR(150),
+    IN p_phone VARCHAR(15),
+    IN p_institution_name VARCHAR(200),
+    IN p_year_course VARCHAR(100),
+    IN p_mun_experience ENUM('Yes', 'No')
+)
+BEGIN
+    DECLARE member_id_var INT;
+    
+    -- Insert member
+    INSERT INTO single_members (
+        full_name, email, phone, institution_name, year_course, mun_experience
+    ) VALUES (
+        p_full_name, p_email, p_phone, p_institution_name, p_year_course, p_mun_experience
+    );
+    
+    SET member_id_var = LAST_INSERT_ID();
+    
+    SELECT member_id_var as new_member_id;
+END //
+
+-- Stored procedure for adding participant to team
+CREATE PROCEDURE AddParticipantToTeam(
+    IN p_team_id INT,
+    IN p_participant_name VARCHAR(100),
+    IN p_email VARCHAR(150),
+    IN p_phone VARCHAR(15),
+    IN p_year_course VARCHAR(100),
+    IN p_mun_experience ENUM('Yes', 'No')
+)
+BEGIN
+    DECLARE participant_id_var INT;
+    
+    INSERT INTO participants (
+        team_id, participant_name, email, phone, year_course, mun_experience
+    ) VALUES (
+        p_team_id, p_participant_name, p_email, p_phone, p_year_course, p_mun_experience
+    );
+    
+    SET participant_id_var = LAST_INSERT_ID();
+    
+    SELECT participant_id_var as new_participant_id;
+END //
+
+-- Trigger to update payment status when team registration is confirmed
+CREATE TRIGGER after_team_update 
+AFTER UPDATE ON teams
 FOR EACH ROW
 BEGIN
-    INSERT INTO payments (team_id, amount, payment_mode, transaction_id)
-    VALUES (NEW.team_id, 2000.00, NEW.payment_mode, NEW.transaction_id);
+    IF NEW.registration_status = 'confirmed' AND OLD.registration_status != 'confirmed' THEN
+        UPDATE payments 
+        SET payment_status = 'completed' 
+        WHERE team_id = NEW.team_id AND payment_status = 'pending';
+    END IF;
 END //
+
 DELIMITER ;
 
 -- Sample data for testing (optional)
@@ -132,25 +339,16 @@ INSERT INTO participants (team_id, participant_name, email, phone, year_course, 
 (2, 'Lisa Anderson', 'lisa.anderson@student.edu', '9876543217', 'Political Science, 3rd Year', 'Yes'),
 (2, 'Robert Taylor', 'robert.taylor@student.edu', '9876543218', 'Sociology, 4th Year', 'No'),
 (2, 'Jennifer Martinez', 'jennifer.martinez@student.edu', '9876543219', 'Public Policy, 2nd Year', 'Yes');
-*/
 
--- Grant permissions (adjust as needed)
--- Uncomment the line below to grant permissions to the database user
--- GRANT SELECT, INSERT, UPDATE, DELETE ON mun_registration.* TO 'root'@'localhost';
--- FLUSH PRIVILEGES;
+INSERT INTO single_members (full_name, email, phone, institution_name, year_course, mun_experience) VALUES
+('Alex Thompson', 'alex.thompson@uni.edu', '9876543220', 'University of Mumbai', 'Political Science, 4th Year', 'Yes'),
+('Sophia Garcia', 'sophia.garcia@uni.edu', '9876543221', 'University of Delhi', 'International Relations, 3rd Year', 'No');
 
--- Instructions for setting up the database:
-/*
-1. Execute this SQL file using a MySQL client or command line:
-   mysql -u root -p < final_database_setup.sql
-   
-2. Or execute it using phpMyAdmin or similar tool
-   
-3. Make sure the database configuration in db_connection.php matches:
-   define('DB_HOST', 'localhost');
-   define('DB_NAME', 'mun_registration');
-   define('DB_USER', 'root');
-   define('DB_PASS', '');
-   
-4. After setup, you can run test_database.php to verify the connection
+INSERT INTO organizing_committee (full_name, position, email, phone, bio) VALUES
+('Dr. Rajesh Kumar', 'Secretary General', 'sg@mun.org', '9876543230', 'PhD in International Relations with 15 years of MUN experience'),
+('Priya Sharma', 'Deputy Secretary General', 'dsg@mun.org', '9876543231', 'Masters in Political Science with expertise in diplomatic protocols');
+
+INSERT INTO sponsors (sponsor_name, sponsor_type, website_url, sponsorship_amount) VALUES
+('Goldman Sachs', 'Title Sponsor', 'https://www.goldmansachs.com', 50000.00),
+('Deloitte', 'Gold Sponsor', 'https://www.deloitte.com', 25000.00);
 */
